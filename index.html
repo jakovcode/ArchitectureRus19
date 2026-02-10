@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Архитектура России XIX-XX вв. - Презентация + Таблица</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1800px; /* Увеличил ширину для таблицы */
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 25px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 1.2em;
+            margin-bottom: 15px;
+        }
+        
+        .mode-selector {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 25px 0;
+        }
+        
+        .mode-btn {
+            padding: 12px 30px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+        
+        .mode-btn.active {
+            background: #2c3e50;
+            box-shadow: 0 5px 15px rgba(44, 62, 80, 0.3);
+        }
+        
+        .mode-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+        }
+        
+        /* Стили для режима слайдов */
+        .slides-mode {
+            display: none;
+        }
+        
+        .slides-mode.active {
+            display: block;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 25px 0;
+            flex-wrap: wrap;
+        }
+        
+        button {
+            padding: 10px 20px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            min-width: 100px;
+        }
+        
+        button:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+        
+        .slide-container {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            margin-bottom: 25px;
+            min-height: 500px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .slide-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #eee;
+        }
+        
+        .slide-number {
+            background: #34495e;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9em;
+            min-width: 100px;
+            text-align: center;
+        }
+        
+        .slide-title {
+            font-size: 1.5em;
+            color: #2c3e50;
+            text-align: center;
+            flex-grow: 1;
+            padding: 0 15px;
+        }
+        
+        .content {
+            display: flex;
+            gap: 30px;
+            flex-grow: 1;
+            align-items: center;
+            margin: 15px 0;
+        }
+        
+        .image-container {
+            flex: 1;
+            min-height: 350px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px dashed #ddd;
+            padding: 15px;
+        }
+        
+        .image-container img {
+            max-width: 100%;
+            max-height: 350px;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+        
+        .info-container {
+            flex: 1;
+            padding: 15px;
+        }
+        
+        .info-row {
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .info-label {
+            font-weight: 600;
+            color: #7f8c8d;
+            font-size: 0.9em;
+        }
+        
+        .info-value {
+            color: #2c3e50;
+            margin-top: 5px;
+        }
+        
+        .style {
+            display: inline-block;
+            padding: 5px 12px;
+            background: #9b59b6;
+            color: white;
+            border-radius: 15px;
+            font-size: 0.8em;
+            margin-left: 10px;
+        }
+        
+        .file-path {
+            font-family: monospace;
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 8px 12px;
+            border-radius: 5px;
+            font-size: 0.9em;
+            margin-top: 15px;
+        }
+        
+        /* Стили для режима таблицы */
+        .table-mode {
+            display: none;
+        }
+        
+        .table-mode.active {
+            display: block;
+        }
+        
+        .table-controls {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: center;
+        }
+        
+        .filters {
+            flex: 2;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: center;
+        }
+        
+        .filter-group {
+            flex: 1;
+            min-width: 180px;
+        }
+        
+        .filter-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        select, input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            background: white;
+            cursor: pointer;
+        }
+        
+        select:focus, input[type="text"]:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+        
+        .size-controls {
+            flex: 1;
+            min-width: 250px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+        }
+        
+        .size-label {
+            font-weight: 600;
+            color: #2c3e50;
+            white-space: nowrap;
+        }
+        
+        .size-slider {
+            flex: 1;
+            -webkit-appearance: none;
+            width: 100%;
+            height: 8px;
+            border-radius: 4px;
+            background: #ddd;
+            outline: none;
+        }
+        
+        .size-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #3498db;
+            cursor: pointer;
+        }
+        
+        .size-value {
+            font-weight: bold;
+            color: #2c3e50;
+            min-width: 40px;
+            text-align: center;
+        }
+        
+        .stats {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .stat {
+            text-align: center;
+            padding: 10px;
+        }
+        
+        .stat-value {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .stat-label {
+            font-size: 0.9em;
+            color: #7f8c8d;
+        }
+        
+        .table-container {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th {
+            background: #34495e;
+            color: white;
+            padding: 12px 15px;
+            text-align: left;
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+        }
+        
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+            vertical-align: top;
+        }
+        
+        tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .style-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.8em;
+            font-weight: 500;
+            color: white;
+            text-align: center;
+            min-width: 80px;
+        }
+        
+        .amphir { background: #3498db; }
+        .russian-byzantine { background: #e74c3c; }
+        .eclectic { background: #2ecc71; }
+        .modern { background: #9b59b6; }
+        .neo-russian { background: #f39c12; }
+        .retrospective { background: #1abc9c; }
+        
+        .image-cell {
+            min-width: 300px; /* Минимальная ширина для изображения */
+        }
+        
+        .image-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .image-preview {
+            object-fit: contain;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            border: 2px solid #eee;
+            background: #f8f9fa;
+            /* Размер по умолчанию будет задаваться через JS */
+        }
+        
+        .image-preview:hover {
+            transform: scale(1.05);
+            border-color: #3498db;
+        }
+        
+        .image-number {
+            font-size: 0.8em;
+            color: #7f8c8d;
+            font-family: monospace;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            font-size: 18px;
+            z-index: 1001;
+        }
+        
+        .modal-image {
+            max-width: 100%;
+            max-height: 70vh;
+            object-fit: contain;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .modal-info {
+            text-align: center;
+            margin-top: 10px;
+        }
+        
+        .modal-title {
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-bottom: 5px;
+        }
+        
+        .modal-architect {
+            color: #7f8c8d;
+        }
+        
+        .progress-container {
+            margin-top: 20px;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #ecf0f1;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, #3498db, #2ecc71);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        .counter {
+            text-align: center;
+            color: #7f8c8d;
+            margin-top: 8px;
+            font-size: 0.9em;
+        }
+        
+        @media (max-width: 1200px) {
+            .table-controls {
+                flex-direction: column;
+            }
+            
+            .filters, .size-controls {
+                width: 100%;
+            }
+            
+            .image-preview {
+                max-width: 200px;
+            }
+        }
+        
+        @media (max-width: 1024px) {
+            .content {
+                flex-direction: column;
+            }
+            
+            .image-container {
+                width: 100%;
+                min-height: 300px;
+            }
+            
+            table {
+                font-size: 0.9em;
+            }
+            
+            th, td {
+                padding: 8px 10px;
+            }
+            
+            .image-preview {
+                max-width: 180px;
+                height: auto;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .mode-selector {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .mode-btn {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .filters {
+                flex-direction: column;
+            }
+            
+            .filter-group {
+                width: 100%;
+            }
+            
+            .slide-header {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+            
+            .slide-title {
+                font-size: 1.3em;
+            }
+            
+            .image-preview {
+                max-width: 150px;
+            }
+        }
+        
+        .loading {
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 0.6; }
+            50% { opacity: 1; }
+            100% { opacity: 0.6; }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-landmark"></i> История русской архитектуры</h1>
+            <p class="subtitle">XIX − начала XX века • 167 объектов • Презентация + Таблица</p>
+        </header>
+        
+        <div class="mode-selector">
+            <button class="mode-btn active" data-mode="slides"><i class="fas fa-images"></i> Слайд-шоу</button>
+            <button class="mode-btn" data-mode="table"><i class="fas fa-table"></i> Таблица с фильтрами</button>
+        </div>
+        
+        <!-- РЕЖИМ СЛАЙДОВ -->
+        <div class="slides-mode active">
+            <div class="controls">
+                <button id="prevBtn"><i class="fas fa-arrow-left"></i> Назад</button>
+                <button id="jumpBtn"><i class="fas fa-search"></i> Перейти к...</button>
+                <button id="nextBtn">Вперед <i class="fas fa-arrow-right"></i></button>
+            </div>
+            
+            <div class="slide-container">
+                <div class="slide-header">
+                    <div class="slide-number">Объект <span id="currentSlide">1</span> из 167</div>
+                    <div class="slide-title" id="objectTitle">Загрузка...</div>
+                    <div class="style" id="objectStyle">Ампир</div>
+                </div>
+                
+                <div class="content">
+                    <div class="image-container">
+                        <img id="objectImage" src="" alt="Изображение архитектурного объекта" class="loading">
+                        <div id="missingImage" style="display: none; text-align: center; color: #95a5a6;">
+                            <i class="fas fa-image" style="font-size: 2em; margin-bottom: 10px;"></i><br>
+                            Изображение не найдено<br>
+                            <small>Файл: <span id="fileName">001.jpg</span></small>
+                        </div>
+                    </div>
+                    
+                    <div class="info-container">
+                        <div class="info-row">
+                            <div class="info-label">Архитектор:</div>
+                            <div class="info-value architect" id="objectArchitect">Загрузка...</div>
+                        </div>
+                        
+                        <div class="info-row">
+                            <div class="info-label">Годы:</div>
+                            <div class="info-value years" id="objectYears">Загрузка...</div>
+                        </div>
+                        
+                        <div class="info-row">
+                            <div class="info-label">Местоположение:</div>
+                            <div class="info-value location" id="objectLocation">Загрузка...</div>
+                        </div>
+                        
+                        <div class="info-row">
+                            <div class="info-label">Мнемоника:</div>
+                            <div class="info-value">
+                                <div class="mnemonic" id="objectMnemonic">Загрузка...</div>
+                            </div>
+                        </div>
+                        
+                        <div class="file-path">
+                            <span>Файл изображения:</span>
+                            <span id="filePath">001.jpg</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress" id="progressBar"></div>
+                    </div>
+                    <div class="counter">
+                        <span id="progressText">1 из 167 (0.6%)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- РЕЖИМ ТАБЛИЦЫ -->
+        <div class="table-mode">
+            <div class="table-controls">
+                <div class="filters">
+                    <div class="filter-group">
+                        <label class="filter-label"><i class="fas fa-user-architect"></i> Архитектор:</label>
+                        <select id="filterArchitect">
+                            <option value="all">Все архитекторы</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label class="filter-label"><i class="fas fa-palette"></i> Стиль:</label>
+                        <select id="filterStyle">
+                            <option value="all">Все стили</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label class="filter-label"><i class="fas fa-map-marker-alt"></i> Город:</label>
+                        <select id="filterCity">
+                            <option value="all">Все города</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label class="filter-label"><i class="fas fa-search"></i> Поиск:</label>
+                        <input type="text" id="searchInput" placeholder="Название или ключевое слово...">
+                    </div>
+                </div>
+                
+                <div class="size-controls">
+                    <div class="size-label">
+                        <i class="fas fa-expand-alt"></i> Размер изображений:
+                    </div>
+                    <input type="range" min="150" max="400" value="250" class="size-slider" id="imageSizeSlider">
+                    <div class="size-value" id="imageSizeValue">250px</div>
+                </div>
+            </div>
+            
+            <div class="stats">
+                <div class="stat">
+                    <div class="stat-value" id="totalCount">167</div>
+                    <div class="stat-label">Всего объектов</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value" id="filteredCount">167</div>
+                    <div class="stat-label">Показано</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value" id="architectCount">45</div>
+                    <div class="stat-label">Архитекторов</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value" id="styleCount">6</div>
+                    <div class="stat-label">Стилей</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value" id="imageSizeDisplay">250px</div>
+                    <div class="stat-label">Высота изображений</div>
+                </div>
+            </div>
+            
+            <div class="table-container">
+                <table id="architectureTable">
+                    <thead>
+                        <tr>
+                            <th>№</th>
+                            <th>Название</th>
+                            <th class="image-cell">Изображение</th>
+                            <th>Архитектор</th>
+                            <th>Стиль</th>
+                            <th>Город</th>
+                            <th>Годы</th>
+                            <th>Мнемоника</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        <!-- Данные будут заполнены скриптом -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- МОДАЛЬНОЕ ОКНО ДЛЯ ИЗОБРАЖЕНИЙ -->
+        <div class="modal" id="imageModal">
+            <div class="modal-content">
+                <button class="modal-close" id="modalClose">&times;</button>
+                <img class="modal-image" id="modalImage" src="" alt="Увеличенное изображение">
+                <div class="modal-info">
+                    <div class="modal-title" id="modalTitle"></div>
+                    <div class="modal-architect" id="modalArchitect"></div>
+                    <div class="modal-number" id="modalNumber"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Полные данные всех 167 объектов
+        const architectureData = [
+            // 1-10: Ампир, Петербург
+            {number: 1, title: "Казанский собор", location: "Петербург", years: "1801−1811", architect: "А.Н. Воронихин", style: "Ампир", mnemonic: "ВОРОНиха с колоннадой"},
+            {number: 2, title: "Решетка Казанского собора", location: "Петербург", years: "1811−1812", architect: "А.Н. Воронихин", style: "Ампир", mnemonic: "ВОРОНиха ковал решётку"},
+            {number: 3, title: "Здание Горного института", location: "Петербург", years: "1806−1809", architect: "А.Н. Воронихин", style: "Ампир", mnemonic: "ВОРОНиха в горах"},
+            {number: 4, title: "Розовый павильон в Павловском парке", location: "Петербург", years: "1811−1812; 1814", architect: "А.Н. Воронихин; К.И. Росси", style: "Ампир", mnemonic: "РОЗовый павильон ВОРОНихи и РОССи"},
+            {number: 5, title: "Фонтан-грот в склоне Пулковской горы", location: "Петербург", years: "1807", architect: "А.Н. Воронихин (при участии Ж.Ф. Тома де Томона?)", style: "Ампир", mnemonic: "ВОРОНиха в гроте с фонтаном"},
+            {number: 6, title: "Здание Главного Адмиралтейства. Южный корпус", location: "Петербург", years: "1806−1823", architect: "А.Д. Захаров", style: "Ампир", mnemonic: "ЗАХАров — ЗАХват морей"},
+            {number: 7, title: "Жилой дом Академии наук", location: "Петербург", years: "1806−1808", architect: "А.Д. Захаров", style: "Ампир", mnemonic: "ЗАХАров для учёных"},
+            {number: 8, title: "Проект Провиантских магазинов на Провиантском острове", location: "Петербург", years: "1811", architect: "А.Д. Захаров", style: "Ампир", mnemonic: "ЗАХАров провиант"},
+            {number: 9, title: "Здание Биржи", location: "Петербург", years: "1805−1810", architect: "Ж.Ф. Тома де Томон", style: "Ампир", mnemonic: "ТОМон — ТОМная биржа"},
+            {number: 10, title: "Ростральная колонна", location: "Петербург", years: "1810−1811", architect: "Ж.Ф. Тома де Томон", style: "Ампир", mnemonic: "ТОМон — ростры ТРОфеев"},
+            
+            // 11-20: Ампир, Петербург
+            {number: 11, title: "Здание пакгауза на Стрелке Васильевского острова", location: "Петербург", years: "1826−1832", architect: "автор не установлен (строитель И.Ф. Лукини)", style: "Ампир", mnemonic: "Пакгауз без автора"},
+            {number: 12, title: "Здание Таможни на Стрелке Васильевского острова", location: "Петербург", years: "1829−1832", architect: "автор не установлен (строитель И.Ф. Лукини)", style: "Ампир", mnemonic: "Таможня без подписи"},
+            {number: 13, title: "Особняк А.Г. Лаваль", location: "Петербург, Английская наб.", years: "1806−1810", architect: "Ж.Ф. Тома де Томон", style: "Ампир", mnemonic: "ТОМон для Лаваль"},
+            {number: 14, title: "Мавзолей в Павловском парке", location: "Петербург", years: "1807−1809", architect: "Ж.Ф. Тома де Томон", style: "Ампир", mnemonic: "ТОМон — мавзолей"},
+            {number: 15, title: "Фонтан в деревне Пулковой", location: "на дороге из Петербурга в Царское Село", years: "1808", architect: "Ж.Ф. Тома де Томон", style: "Ампир", mnemonic: "ТОМон — пулковский фонтан"},
+            {number: 16, title: "Офицерский корпус казарм Кавалергардского полка", location: "Петербург, Шпалерная ул.", years: "1803−1805", architect: "Л. Руска", style: "Ампир", mnemonic: "РУСКие казармы"},
+            {number: 17, title: "Манеж Кавалергардского полка", location: "Петербург, Потемкинская ул.", years: "1800−1806", architect: "Л. Руска", style: "Ампир", mnemonic: "РУСКий манеж"},
+            {number: 18, title: "Елагиноостровский дворец", location: "Петербург", years: "1818−1822", architect: "К.И. Росси", style: "Ампир", mnemonic: "РОССийский Елагин"},
+            {number: 19, title: "Конюшенный корпус Елагиноостровского дворца", location: "Петербург", years: "1818−1822", architect: "К.И. Росси", style: "Ампир", mnemonic: "РОССийские конюшни"},
+            {number: 20, title: "Михайловский дворец", location: "Петербург", years: "1819−1825", architect: "К.И. Росси", style: "Ампир", mnemonic: "РОССия начинается с Михайловского"},
+            
+            // 21-30: Ампир, Петербург
+            {number: 21, title: "Павильон с пристанью в Михайловском саду", location: "Петербург", years: "1825", architect: "К.И. Росси", style: "Ампир", mnemonic: "РОССийская пристань"},
+            {number: 22, title: "Здание Александринского театра", location: "Петербург", years: "1827−1832", architect: "К.И. Росси", style: "Ампир", mnemonic: "РОССийский театр"},
+            {number: 23, title: "Павильон Аничкова дворца", location: "Петербург", years: "1816−1818", architect: "К.И. Росси", style: "Ампир", mnemonic: "РОССийский павильон"},
+            {number: 24, title: "Здание Публичной библиотеки", location: "Петербург", years: "1828−1834", architect: "К.И. Росси", style: "Ампир", mnemonic: "РОССийские книги"},
+            {number: 25, title: "Застройка Театральной улицы (ныне ул. Зодчего Росси)", location: "Петербург", years: "1828−1839", architect: "К.И. Росси", style: "Ампир", mnemonic: "РОССийская улица для зодчих"},
+            {number: 26, title: "Здание Главного штаба и Министерства финансов", location: "Петербург", years: "1819−1829", architect: "К.И. Росси", style: "Ампир", mnemonic: "РОССийский штаб"},
+            {number: 27, title: "Здание Сената и Синода", location: "Петербург", years: "1829−1834", architect: "К.И. Росси", style: "Ампир", mnemonic: "РОССийское правление"},
+            {number: 28, title: "Здание казарм лейб-гвардии Павловского полка", location: "Петербург", years: "1817−1819", architect: "В.П. Стасов", style: "Ампир", mnemonic: "СТАСов — СТАльные казармы"},
+            {number: 29, title: "Комплекс Придворных конюшен", location: "Петербург", years: "1817−1823", architect: "В.П. Стасов", style: "Ампир", mnemonic: "СТАСов — СТАльные кони"},
+            {number: 30, title: "Спасо-Преображенский собор, Всей гвардии", location: "Петербург", years: "1827−1829", architect: "В.П. Стасов", style: "Ампир", mnemonic: "СТАСов — СТАрый собор"},
+            
+            // 31-40: Ампир, Петербург
+            {number: 31, title: "Свято-Троицкий собор лейб-гвардии Измайловского полка", location: "Петербург", years: "1828−1835", architect: "В.П. Стасов", style: "Ампир", mnemonic: "СТАСов — Троица"},
+            {number: 32, title: "Ямской рынок", location: "Петербург, Разъезжая ул.", years: "1817−1819", architect: "В.П. Стасов", style: "Ампир", mnemonic: "СТАСов — ямской рынок"},
+            {number: 33, title: "Дом купца Котомина", location: "Петербург, Невский пр.", years: "1812−1815", architect: "В.П. Стасов", style: "Ампир", mnemonic: "СТАСов — КОТОмин дом"},
+            {number: 34, title: "Нарвские триумфальные ворота", location: "Петербург", years: "1827−1834", architect: "В.П. Стасов", style: "Ампир", mnemonic: "СТАСов — Нарвские ворота"},
+            {number: 35, title: "Московские триумфальные ворота", location: "Петербург", years: "1834−1838", architect: "В.П. Стасов", style: "Ампир", mnemonic: "СТАСов — Московские ворота"},
+            {number: 36, title: "Исаакиевский собор", location: "Петербург", years: "1818−1858", architect: "О. Монферран", style: "Ампир", mnemonic: "МОНферран — МОНумент на века"},
+            {number: 37, title: "Александровская колонна", location: "Петербург", years: "1829−1834", architect: "О. Монферран", style: "Ампир", mnemonic: "МОНферран — колонна МОНумента"},
+            {number: 38, title: "Дом Лобанова-Ростовского", location: "Петербург", years: "1817−1820", architect: "О. Монферран", style: "Ампир", mnemonic: "МОНферран для Лобанова"},
+            {number: 39, title: "Корпус женского отделения Обуховской больницы", location: "Петербург, Загородный пр.", years: "1836−1839", architect: "П.С. Плавов", style: "Ампир", mnemonic: "ПЛАВов — ПЛАВный корпус"},
+            {number: 40, title: "Доходный дом архитектора П.П. Жако", location: "Петербург, Б. Морская ул.", years: "Конец 1830-х", architect: "П.П. Жако", style: "Ампир", mnemonic: "ЖАКО — ЖАКкий дом"},
+            
+            // 41-50: Ампир, Москва
+            {number: 41, title: "Банковский мост", location: "Петербург, кан. Грибоедова", years: "1825−1826", architect: "Инж. В. фон Треттер, ск. П.П. Соколов", style: "Ампир", mnemonic: "ТРЕТТер — ТРЕТий мост с грифонами"},
+            {number: 42, title: "Здание Большого театра", location: "Москва", years: "1821−1824", architect: "О.И. Бове, А.А. Михайлов 2-й", style: "Ампир", mnemonic: "БОве — БОльшой театр"},
+            {number: 43, title: "Церковь иконы Божией Матери «Всех скорбящих Радость»", location: "Москва, ул. Б. Ордынка", years: "1828−1833", architect: "О.И. Бове", style: "Ампир", mnemonic: "БОве — БОгоматерь скорбящих"},
+            {number: 44, title: "Здание 1-й Градской больницы", location: "Москва, Б. Калужская ул.", years: "1828−1832", architect: "О.И. Бове", style: "Ампир", mnemonic: "БОве — БОльная"},
+            {number: 45, title: "Здание Манежа", location: "Москва", years: "1824−1825", architect: "О.И. Бове", style: "Ампир", mnemonic: "БОве строит для коней"},
+            {number: 46, title: "Триумфальные ворота на Тверской улице", location: "Москва (ныне на пр. Кутузова)", years: "1827−1834", architect: "О.И. Бове", style: "Ампир", mnemonic: "БОве встречает победителей"},
+            {number: 47, title: "Здание Московского университета", location: "Москва", years: "1817−1819 (перестройка)", architect: "Д.И. Жилярди", style: "Ампир", mnemonic: "ЖИлярди — ЖИвые фасады университета"},
+            {number: 48, title: "Здание Опекунского совета", location: "Москва, ул. Солянка", years: "1823−1826", architect: "Д.И. Жилярди, А.Г. Григорьев", style: "Ампир", mnemonic: "ЖИлярди и ГРИгорьев опекают"},
+            {number: 49, title: "Дом Хрущевых-Селезневых", location: "Москва, ул. Пречистенка", years: "1814", architect: "А.Г. Григорьев", style: "Ампир", mnemonic: "ГРИгорьев — ХРУЩевский дом"},
+            {number: 50, title: "Дом Луниных", location: "Москва, Никитский бульв.", years: "1818−1823", architect: "Д.И. Жилярди, А.Г. Григорьев", style: "Ампир", mnemonic: "Лунины живут у Никитских ворот"},
+            
+            // 51-60: Ампир, Москва
+            {number: 51, title: "Усадьба Усачевых-Найденовых", location: "Москва, ул. Земляной Вал", years: "1829−1831", architect: "Д.И. Жилярди, А.Г. Григорьев", style: "Ампир", mnemonic: "ЖИлярди на Земляном валу"},
+            {number: 52, title: "Конный двор в усадьбе Кузьминки", location: "Москва", years: "1820", architect: "Д.И. Жилярди", style: "Ампир", mnemonic: "ЖИлярди — конный двор"},
+            {number: 53, title: "Египетские ворота", location: "Царское Село (г. Пушкин)", years: "1827−1830", architect: "А. Менелас, И.А. Иванов", style: "Ампир", mnemonic: "МЕНелас — египетские ворота"},
+            {number: 54, title: "Павильон Шапель в Александровском парке", location: "Царское Село (г. Пушкин)", years: "1825−1828", architect: "А. Менелас", style: "Ампир", mnemonic: "МЕНелас — шапель"},
+            {number: 55, title: "Дворец Коттедж", location: "Петергоф, парк Александрия", years: "1826−1829", architect: "А. Менелас; 1841, А.И. Штакеншнейдер", style: "Ампир/Эклектика", mnemonic: "МЕНелас и ШТАКен — коттедж"},
+            {number: 56, title: "Вокзал на станции Новый Петергоф", location: "Петергоф", years: "1854−1858", architect: "Н.Л. Бенуа", style: "Эклектика", mnemonic: "БЕНуа — вокзал"},
+            {number: 57, title: "Церковь святых апостолов Петра и Павла в Шуваловском парке", location: "Петербург, пос. Парголово", years: "1831", architect: "А.П. Брюллов", style: "Ампир", mnemonic: "БРЮЛлов — Петр и Павел"},
+            {number: 58, title: "Лютеранская церковь святого Петра (Петрикирхе)", location: "Петербург, Невский пр.", years: "1833−1838", architect: "А.П. Брюллов", style: "Ампир", mnemonic: "БРЮЛлов на Невском"},
+            {number: 59, title: "Никольский сельский домик", location: "Петергоф, Луговой парк", years: "1835", architect: "А.И. Штакеншнейдер", style: "Ампир", mnemonic: "ШТАКен — сельский домик"},
+            {number: 60, title: "Церковь св. великомученицы Екатерины на Старо-Петергофском пр.", location: "Петербург", years: "1831−1837", architect: "К.А. Тон", style: "Русско-византийский", mnemonic: "ТОН — Екатерина"},
+            
+            // 61-70: Русско-византийский, Москва/Петербург
+            {number: 61, title: "Храм Христа Спасителя", location: "Москва", years: "1837−1883", architect: "К.А. Тон", style: "Русско-византийский", mnemonic: "ТОНны золота на куполах"},
+            {number: 62, title: "Церковь Благовещения Пресвятой Богородицы, лейб-гвардии Конного полка", location: "Петербург", years: "1844−1849", architect: "К.А. Тон", style: "Русско-византийский", mnemonic: "ТОН — Благовещение"},
+            {number: 63, title: "Церковь священномученика Мирона, лейб-гвардии Егерского полка", location: "Петербург", years: "1849−1855", architect: "К.А. Тон", style: "Русско-византийский", mnemonic: "ТОН — Мирон"},
+            {number: 64, title: "Большой Кремлевский дворец", location: "Москва", years: "1838−1851", architect: "К.А. Тон", style: "Русско-византийский", mnemonic: "ТОНкий дворец для царя"},
+            {number: 65, title: "Здание Оружейной палаты в Московском Кремле", location: "Москва", years: "1849−1851", architect: "К.А. Тон", style: "Русско-византийский", mnemonic: "ТОНкое оружие"},
+            {number: 66, title: "Церковь святителя Николая Чудотворца в Никольском скиту Валаамского монастыря", location: "Валаам", years: "1853", architect: "А.М. Горностаев", style: "Русско-византийский", mnemonic: "ГОРНОстаев — Николай на Валааме"},
+            {number: 67, title: "Успенский собор", location: "Гельсингфорс (Хельсинки)", years: "1861−1868", architect: "А.М. Горностаев", style: "Русско-византийский", mnemonic: "ГОРНОстаев — Успение в Хельсинки"},
+            {number: 68, title: "Мариинский дворец", location: "Петербург", years: "1839−1844", architect: "А.И. Штакеншнейдер", style: "Эклектика", mnemonic: "ШТАКен — ШТАб для Марии"},
+            {number: 69, title: "Здание Штаба гвардейского корпуса", location: "Петербург", years: "1837−1839", architect: "А.П. Брюллов", style: "Ампир", mnemonic: "БРЮЛлов командует"},
+            {number: 70, title: "Здание Главной Пулковской обсерватории", location: "Петербург", years: "1834−1839", architect: "А.П. Брюллов", style: "Ампир", mnemonic: "БРЮЛлов смотрит в звезды"},
+            
+            // 71-80: Эклектика
+            {number: 71, title: "Новый Эрмитаж", location: "Петербург", years: "1842−1851", architect: "Л. фон Кленце", style: "Эклектика", mnemonic: "КЛЕНце — новый Эрмитаж"},
+            {number: 72, title: "Дворец Бельведер", location: "Петергоф, Луговой парк", years: "1842−1851", architect: "А.И. Штакеншнейдер", style: "Эклектика", mnemonic: "ШТАКен с видом"},
+            {number: 73, title: "Царицын павильон", location: "Петергоф, Колонистский парк", years: "1842−1844", architect: "А.И. Штакеншнейдер", style: "Эклектика", mnemonic: "ШТАКен — царицын павильон"},
+            {number: 74, title: "Николаевский дворец", location: "Петербург", years: "1853−1861", architect: "А.И. Штакеншнейдер", style: "Эклектика", mnemonic: "ШТАКен для Николая"},
+            {number: 75, title: "Дворец в Михайловке", location: "Петербург", years: "1858−1861", architect: "Г.Ю. фон Боссе", style: "Эклектика", mnemonic: "БОССе — дворец в Михайловке"},
+            {number: 76, title: "Дом министра государственных имуществ", location: "Петербург, Исаакиевская пл.", years: "1847−1853", architect: "Н.Е. Ефимов", style: "Эклектика", mnemonic: "ЕФИмов — министерский дом"},
+            {number: 77, title: "Съезжий дом Коломенской части", location: "Петербург", years: "1849−1851", architect: "Р.А. Желязевич", style: "Эклектика", mnemonic: "ЖЕЛЯЗевич — съезжий дом"},
+            {number: 78, title: "Николаевский (ныне Московский) вокзал", location: "Петербург", years: "1841−1852", architect: "К.А. Тон", style: "Русско-византийский", mnemonic: "ТОН — вокзал"},
+            {number: 79, title: "Дворец Белосельских-Белозерских", location: "Петербург", years: "1847−1848", architect: "А.И. Штакеншнейдер", style: "Эклектика", mnemonic: "ШТАКен — Белосельские"},
+            {number: 80, title: "Собственная дача", location: "Петергоф", years: "1843−1850", architect: "А.И. Штакеншнейдер", style: "Эклектика", mnemonic: "ШТАКен — собственная дача"},
+            
+            // 81-90: Эклектика
+            {number: 81, title: "Дворец в Знаменке", location: "Петербург", years: "1857−1859", architect: "Г.Ю. фон Боссе", style: "Эклектика", mnemonic: "БОССе — Знаменка"},
+            {number: 82, title: "Дом Демидова", location: "Петербург, Б. Морская ул.", years: "2-я пол. 1830-х", architect: "О. Монферран", style: "Ампир", mnemonic: "МОНферран для Демидова"},
+            {number: 83, title: "Ново-Михайловский дворец", location: "Петербург", years: "1857−1862", architect: "А.И. Штакеншнейдер", style: "Эклектика", mnemonic: "ШТАКен — Ново-Михайловский"},
+            {number: 84, title: "Лютеранская церковь св. Михаила", location: "Петербург", years: "1874−1877", architect: "К.К. Бульмеринг", style: "Эклектика", mnemonic: "БУЛЬМЕРИНГ — Михаил"},
+            {number: 85, title: "Особняк Морозовой", location: "Москва, ул. Спиридоновка", years: "1893−1898", architect: "Ф.О. Шехтель", style: "Модерн", mnemonic: "ШЕХтель для Морозовой"},
+            {number: 86, title: "Здание Коммерческого училища", location: "Петербург, ул. Ломоносова", years: "1869−1871", architect: "М.А. Макаров", style: "Эклектика", mnemonic: "МАКАров — коммерческое училище"},
+            {number: 87, title: "Большая хоральная синагога", location: "Петербург", years: "1883−1893", architect: "Л.И. Бахман, И.И. Шапошников", style: "Эклектика", mnemonic: "БАХМАН — синагога"},
+            {number: 88, title: "Владимирский собор", location: "Херсонес", years: "1861−1879, 1883−1891", architect: "Д.И. Гримм", style: "Русско-византийский", mnemonic: "ГРИММ — Владимир в Херсонесе"},
+            {number: 89, title: "Александро-Невский собор", location: "Тифлис (Тбилиси)", years: "1871−1897", architect: "Д.И. Гримм", style: "Русско-византийский", mnemonic: "ГРИММ — Александр Невский в Тбилиси"},
+            {number: 90, title: "Владимирский собор", location: "Севастополь", years: "1873−1888", architect: "А.А. Авдеев", style: "Русско-византийский", mnemonic: "АВДЕев — Владимир в Севастополе"},
+            
+            // 91-100: Эклектика/Неорусский
+            {number: 91, title: "Владимирский собор", location: "Киев", years: "1862−1896", architect: "И.В. Штром, П.И. Спарро, Р.Б. Бернгард", style: "Русско-византийский", mnemonic: "ШТРОМ — Владимир в Киеве"},
+            {number: 92, title: "Проект народного театра на Политехнической выставке 1872 г. в Москве", location: "Москва", years: "1872", architect: "В.А. Гартман", style: "Неорусский", mnemonic: "ГАРТман — ГАРмония русская"},
+            {number: 93, title: "Проект входа в здание для народных лекций в Петербурге", location: "Петербург", years: "1871", architect: "В.А. Гартман", style: "Неорусский", mnemonic: "ГАРТман — лекции"},
+            {number: 94, title: "Русский павильон на Всемирной выставке 1879 г. в Париже", location: "Париж", years: "1879", architect: "И.П. Ропет", style: "Неорусский", mnemonic: "РОПет — РОПот в Париже"},
+            {number: 95, title: "Баня-теремок в имении Абрамцево", location: "Абрамцево", years: "1877−1878", architect: "И.П. Ропет", style: "Неорусский", mnemonic: "РОПет — баня в Абрамцеве"},
+            {number: 96, title: "Доходный дом Басина", location: "Петербург, пл. Островского", years: "1878−1879", architect: "Н.П. Басин (при участии И.П. Ропета, Н.Н. Никонова)", style: "Эклектика", mnemonic: "БАСин — доходный дом"},
+            {number: 97, title: "Здание Исторического музея", location: "Москва", years: "1875−1883", architect: "В.О. Шервуд (при участии А.А. Семенова, А.А. Попова)", style: "Неорусский", mnemonic: "ШЕРВУД — ШЕРлок истории"},
+            {number: 98, title: "Верхние Торговые ряды", location: "Москва", years: "1889−1893", architect: "А.Н. Померанцев", style: "Эклектика", mnemonic: "ПОМЕРАнец торгует в ГУМе"},
+            {number: 99, title: "Дом Игумнова", location: "Москва, ул. Якиманка", years: "1889−1892", architect: "Н.И. Поздеев", style: "Неорусский", mnemonic: "ПОЗДеев — ПОЗДний дом Игумнова"},
+            {number: 100, title: "Собор Воскресения Христова на Крови", location: "Петербург", years: "1883−1907", architect: "А.А. Парланд, архимандрит Игнатий (Малышев)", style: "Неорусский", mnemonic: "ПАРЛАНД — ПАРчовый храм"},
+            
+            // 101-110: Неорусский/Эклектика
+            {number: 101, title: "Собор святых апостолов Петра и Павла, придворный", location: "Петергоф", years: "1895−1905", architect: "Н.В. Султанов (строитель В.А. Косяков)", style: "Неорусский", mnemonic: "СУЛТАнов — Петр и Павел в Петергофе"},
+            {number: 102, title: "Подворье Киево-Печерской лавры", location: "Петербург", years: "1895−1900", architect: "В.А. Косяков", style: "Неорусский", mnemonic: "КОСЯков — подворье"},
+            {number: 103, title: "Церковь Покрова Пресвятой Богородицы", location: "Петербург, Боровая ул.", years: "1891−1902", architect: "Н.Н. Никонов", style: "Неорусский", mnemonic: "НИКОнов — Покров"},
+            {number: 104, title: "Здание Клинического повивально-гинекологического института", location: "Петербург", years: "1899−1904", architect: "Л.Н. Бенуа", style: "Модерн", mnemonic: "БЕНуа лечит"},
+            {number: 105, title: "Здание Придворной певческой капеллы", location: "Петербург", years: "1887−1889", architect: "Л.Н. Бенуа", style: "Эклектика", mnemonic: "БЕНуа поет"},
+            {number: 106, title: "Доходный дом Рукавишниковой", location: "Петербург, Адмиралтейская наб.", years: "1880−1881", architect: "А.Ф. Красовский, В.Р. Курзанов", style: "Эклектика", mnemonic: "КРАСовский — рукавишников дом"},
+            {number: 107, title: "Дворец великого князя Владимира Александровича", location: "Петербург", years: "1867−1872", architect: "А.И. Резанов", style: "Эклектика", mnemonic: "РЕЗАнов — дворец Владимира"},
+            {number: 108, title: "Дворец великого князя Михаила Михайловича", location: "Петербург", years: "1885−1888", architect: "М.Е. Месмахер", style: "Эклектика", mnemonic: "МЕСмахер — дворец Михаила"},
+            {number: 109, title: "Дворец великого князя Алексея Александровича", location: "Петербург", years: "1882−1885", architect: "М.Е. Месмахер", style: "Эклектика", mnemonic: "МЕСмахер — дворец Алексея"},
+            {number: 110, title: "Особняк Зигеля", location: "Петербург, ул. Марата", years: "1888−1889", architect: "И.С. Китнер", style: "Эклектика", mnemonic: "КИТНер — особняк Зигеля"},
+            
+            // 111-120: Эклектика/Модерн
+            {number: 111, title: "Здание Русского для внешней торговли банка", location: "Петербург, Б. Морская ул.", years: "1887−1888", architect: "В.А. Шретер", style: "Эклектика", mnemonic: "ШРЕТер — банк"},
+            {number: 112, title: "Особняк Казалета", location: "Петербург, Английская наб.", years: "1866−1867", architect: "В.Е. Стуккей", style: "Эклектика", mnemonic: "СТУККей — особняк Казалета"},
+            {number: 113, title: "Здание музея при Центральном училище технического рисования барона А.Л. Штиглица", location: "Петербург, Соляной пер.", years: "1885−1896", architect: "М.Е. Месмахер", style: "Эклектика", mnemonic: "МЕСмахер — музей Штиглица"},
+            {number: 114, title: "Здание Первого общества взаимного кредита", location: "Петербург, наб кан. Грибоедова", years: "1888−1890", architect: "П.Ю. Сюзор", style: "Эклектика", mnemonic: "СЮЗор — кредит"},
+            {number: 115, title: "Великокняжеская усыпальница в Петропавловской крепости", location: "Петербург", years: "1897−1906", architect: "Л.Н. Бенуа", style: "Эклектика", mnemonic: "БЕНуа — усыпальница"},
+            {number: 116, title: "Цирк Чинизелли", location: "Петербург, наб. р. Фонтанки", years: "1876−1877", architect: "В.А. Кенель", style: "Эклектика", mnemonic: "КЕНЕль — цирк"},
+            {number: 117, title: "Застройка Пушкинской улицы в Петербурге", location: "Петербург", years: "Середина 1870 − начало 1880-х", architect: "П.Ю. Сюзор, А.В. Иванов и др.", style: "Эклектика", mnemonic: "СЮЗор — Пушкинская улица"},
+            {number: 118, title: "Доходный дом Я.В. Ратькова-Рожнова", location: "Петербург, ул. Пестеля", years: "1898−1900", architect: "П.Ю. Сюзор", style: "Эклектика", mnemonic: "СЮЗор — Ратьков-Рожнов"},
+            {number: 119, title: "Доходный дом Штрауса", location: "Петербург, 2-я линия", years: "1873−1874", architect: "В.А. Шретер, И.С. Китнер", style: "Эклектика", mnemonic: "ШРЕТер и КИТНер — Штраус"},
+            {number: 120, title: "Особняк арх. В.А. Шретера", location: "Петербург, наб. р. Мойки", years: "1890−1891", architect: "В.А. Шретер", style: "Эклектика", mnemonic: "ШРЕТер — собственный особняк"},
+            
+            // 121-130: Эклектика/Модерн
+            {number: 121, title: "Доходный дом архитектора В.А. Шретера", location: "Петербург, наб. р. Мойки", years: "1897−1899", architect: "В.А. Шретер", style: "Эклектика", mnemonic: "ШРЕТер — доходный дом"},
+            {number: 122, title: "Бумагопрядильная мануфактура «Невка»", location: "Петербург, Выборгская наб.", years: "1872", architect: "Е.Е. Аникин", style: "Эклектика", mnemonic: "АНИКин — мануфактура"},
+            {number: 123, title: "Павильон Машинного отдела на Всероссийской выставке 1896 г. в Нижнем Новгороде", location: "Нижний Новгород", years: "1896", architect: "А.Н. Померанцев", style: "Эклектика", mnemonic: "ПОМЕРАнец — машинный павильон"},
+            {number: 124, title: "Водонапорная башня на Всероссийской выставке 1896 г. в Нижнем Новгороде", location: "Нижний Новгород", years: "1896", architect: "Инж. В.Г. Шухов", style: "Инженерный", mnemonic: "ШУХов — башня"},
+            {number: 125, title: "Павильон Инженерно-строительного отдела на Всероссийской выставке 1896 г. в Нижнем Новгороде", location: "Нижний Новгород", years: "1896", architect: "Инж. В.Г. Шухов", style: "Инженерный", mnemonic: "ШУХов — инженерный павильон"},
+            {number: 126, title: "Гостиница «Метрополь»", location: "Москва", years: "1899−1905", architect: "В. Валькот (проектирование фасадов)", style: "Модерн", mnemonic: "ВАЛЬс КОТов на майолике"},
+            {number: 127, title: "Здание торгового товарищества «Братья Елисеевы»", location: "Петербург", years: "1902−1904", architect: "Г.В. Барановский", style: "Модерн", mnemonic: "БАРАновский — Елисеевы"},
+            {number: 128, title: "Здание акционерного общества «Зингер»", location: "Петербург", years: "1902−1904", architect: "П.Ю. Сюзор", style: "Модерн", mnemonic: "СЮЗор шьёт у Елисеева"},
+            {number: 129, title: "Витебский вокзал", location: "Петербург", years: "1901−1904", architect: "С.А. Бржозовский (при участии С.И. Минаша и др.)", style: "Модерн", mnemonic: "БРЖОЗовский — Витебский вокзал"},
+            {number: 130, title: "Доходный дом Исакова", location: "Москва, ул. Пречистенка", years: "1906", architect: "Л.Н. Кекушев", style: "Модерн", mnemonic: "КЕКУшев — КЕКс на Пречистенке"},
+            
+            // 131-140: Модерн
+            {number: 131, title: "Особняк Рябушинского", location: "Москва, М. Никитская ул.", years: "1900−1902", architect: "Ф.О. Шехтель", style: "Модерн", mnemonic: "ШЕХтель — ШЕдевр модерна"},
+            {number: 132, title: "Особняк Дерожинской", location: "Москва, Штатный пер. (ныне Кропоткинский)", years: "1901−1904", architect: "Ф.О. Шехтель", style: "Модерн", mnemonic: "ШЕХтель — Дерожинская"},
+            {number: 133, title: "Особняк Кшесинской", location: "Петербург, Кронверкский пр.", years: "1904−1906", architect: "А.И. фон Гоген (при участии А.И. Дмитриева)", style: "Модерн", mnemonic: "ГОГен — Кшесинская"},
+            {number: 134, title: "Типография «Утро России»", location: "Москва, Б. Путинковский пер.", years: "1907", architect: "Ф.О. Шехтель", style: "Модерн", mnemonic: "ШЕХтель печатает правду"},
+            {number: 135, title: "Дом Московского купеческого общества", location: "Москва, М. Черкасский пер.", years: "1909", architect: "Ф.О. Шехтель", style: "Модерн", mnemonic: "ШЕХтель — купеческое общество"},
+            {number: 136, title: "Особняк Кочубея", location: "Петербург. Фурштатская ул.", years: "1908−1910", architect: "Р.Ф. Мельцер", style: "Модерн", mnemonic: "МЕЛЬЦер — Кочубей"},
+            {number: 137, title: "Доходный дом Лидваль", location: "Петербург, Каменноостровский пр.", years: "1899−1904", architect: "Ф.И. Лидваль", style: "Модерн", mnemonic: "ЛИДваль — ЛИДер модерна"},
+            {number: 138, title: "Доходный дом архитектора А.Ф. Бубыря", location: "Петербург, Стремянная ул.", years: "1906−1907", architect: "Н.В. Васильев, А.Ф. Бубырь", style: "Модерн", mnemonic: "БУБЫРь — доходный дом"},
+            {number: 139, title: "Здание Нового Пассажа", location: "Петербург, Литейный пр.", years: "1912−1913", architect: "Н.В. Васильев", style: "Модерн", mnemonic: "ВАСИльев — новый пассаж"},
+            {number: 140, title: "Соборная мечеть", location: "Петербург, Кронверкский пр.", years: "1909−1920", architect: "Н.В. Васильев (при участии А.И. фон Гогена, С.С. Кричинского)", style: "Модерн/Восточный", mnemonic: "ВАСИльев — мечеть"},
+            
+            // 141-150: Неорусский/Модерн
+            {number: 141, title: "Церковь Спаса Нерукотворного Образа в усадьбе Абрамцево", location: "Московская обл.", years: "1881−1882", architect: "В.Д. Поленов, В.М. Васнецов", style: "Неорусский", mnemonic: "ВАСНЕцов в Абрамцеве"},
+            {number: 142, title: "«Теремок» в имении Тенишевых Талашкино", location: "Смоленская обл., пос. Флёново", years: "1901", architect: "С.В. Малютин", style: "Неорусский", mnemonic: "МАЛЮтин — сказочный терем"},
+            {number: 143, title: "Доходный дом Перцовой", location: "Москва, Соймоновский проезд", years: "1906−1907", architect: "С.В. Малютин, Н.К Жуков", style: "Неорусский", mnemonic: "МАЛЮтин — Перцова"},
+            {number: 144, title: "Ярославский вокзал", location: "Москва", years: "1902−1904", architect: "Ф.О. Шехтель", style: "Неорусский", mnemonic: "ШЕХтель встречает поезда"},
+            {number: 145, title: "Троицкий собор в Почаевской лавре", location: "Почаев", years: "1906−1912", architect: "А.В. Щусев", style: "Неорусский", mnemonic: "ЩУСев — Троица в Почаеве"},
+            {number: 146, title: "Церковь Покрова Пресвятой Богородицы в Марфо-Мариинской обители милосердия", location: "Москва, ул. Б. Ордынка", years: "1908−1912", architect: "А.В. Щусев", style: "Неорусский", mnemonic: "ЩУСев — Марфо-Мариинская обитель"},
+            {number: 147, title: "Церковь Преображения Господня в имении Натальевка", location: "Харьковская губ.", years: "1908−1912", architect: "А.В. Щусев", style: "Неорусский", mnemonic: "ЩУСев — Преображение в Натальевке"},
+            {number: 148, title: "Казанский вокзал", location: "Москва", years: "1913−1923", architect: "А.В. Щусев", style: "Неорусский", mnemonic: "ЩУСев встречает Казань"},
+            {number: 149, title: "Здание Отделения Государственного банка в Нижнем Новгороде", location: "Нижний Новгород", years: "1911−1913", architect: "В.А. Покровский", style: "Неорусский", mnemonic: "ПОКРОВский — банк в Нижнем"},
+            {number: 150, title: "Церковь святителя Алексия Московского (храм-памятник) в Лейпциге", location: "Лейпциг", years: "1911−1913", architect: "В.А. Покровский", style: "Неорусский", mnemonic: "ПОКРОВский — Алексий в Лейпциге"},
+            
+            // 151-160: Неорусский/Ретроспективизм
+            {number: 151, title: "Федоровский Государев собор", location: "Царское Село (г. Пушкин)", years: "1910−1912", architect: "В.А. Покровский", style: "Неорусский", mnemonic: "ПОКРОВский — Федоровский собор"},
+            {number: 152, title: "Старообрядческая церковь Покрова Пресвятой Богородицы", location: "Москва, Токмаков пер.", years: "1905−1908", architect: "И.Е. Бондаренко", style: "Неорусский", mnemonic: "БОНДАренко — старообрядческая церковь"},
+            {number: 153, title: "Николаевский Морской собор", location: "Кронштадт", years: "1903−1913", architect: "В.А. Косяков", style: "Неорусский", mnemonic: "КОСЯков — морской собор"},
+            {number: 154, title: "Торговый дом Гвардейского экономического общества", location: "Петербург, Б. Конюшенная ул.", years: "1908−1909", architect: "Э.Ф. Виррих (при участии Н.В. Васильева, С.С. Кричинского и др.)", style: "Модерн", mnemonic: "ВИРРИХ — гвардейский торговый дом"},
+            {number: 155, title: "Здание Азовско-Донского банка", location: "Петербург, Б. Морская ул.", years: "1908−1909", architect: "Ф.И. Лидваль (второй корпус: 1912−1913)", style: "Модерн", mnemonic: "ЛИДваль банкир"},
+            {number: 156, title: "Доходный дом Толстого", location: "Петербург, наб. р. Фонтанки", years: "1910−1912", architect: "Ф.И. Лидваль", style: "Модерн", mnemonic: "ЛИДваль — Толстой"},
+            {number: 157, title: "Здание Этнографического отдела Русского музея императора Александра III", location: "Петербург", years: "1900−1911", architect: "В.Ф. Свиньин", style: "Неорусский", mnemonic: "СВИНьин — этнографический музей"},
+            {number: 158, title: "Особняк Половцева", location: "Петербург, Каменный о.", years: "1911−1913", architect: "И.А. Фомин", style: "Ретроспективизм", mnemonic: "ФОМин на Каменном острове"},
+            {number: 159, title: "Особняк Абамелек-Лазарева", location: "Петербург, наб. р. Мойки", years: "1913−1914", architect: "И.А. Фомин", style: "Ретроспективизм", mnemonic: "ФОМин — Абамелек-Лазарев"},
+            {number: 160, title: "Здание Русского Торгово-промышленного банка", location: "Петербург, Б. Морская ул.", years: "1912−1914", architect: "М.М. Перетяткович", style: "Ретроспективизм", mnemonic: "ПЕРЕТЯТкович — банк"},
+            
+            // 161-167: Ретроспективизм/Модерн
+            {number: 161, title: "Торговый дом Мертенса", location: "Петербург", years: "1911−1912", architect: "М.С. Лялевич", style: "Модерн", mnemonic: "ЛЯЛЕвич — Мертенс"},
+            {number: 162, title: "Доходный дом Маркова", location: "Петербург, Каменноостровский пр.", years: "1910−1911", architect: "В.А. Щуко", style: "Ретроспективизм", mnemonic: "ЩУКО — Марков"},
+            {number: 163, title: "Особняк Тарасова", location: "Москва, ул. Спирдоновка", years: "1910−1912", architect: "И.В. Жолтовский", style: "Ретроспективизм", mnemonic: "ЖОЛТовский — Тарасов"},
+            {number: 164, title: "Городской училищный дом имени Петра Великого", location: "Петербург, Петроградская наб.", years: "1909−1911", architect: "А.И. Дмитриев", style: "Ретроспективизм", mnemonic: "ДМИТриев — училищный дом"},
+            {number: 165, title: "Доходный дом Бенигсен", location: "Петербург, Средний пр.", years: "1911−1912", architect: "С.С. Серафимов, И.А. Претро", style: "Ретроспективизм", mnemonic: "СЕРАФимов — Бенигсен"},
+            {number: 166, title: "Проект застройки Тучкова буяна", location: "Петербург", years: "1913", architect: "И.А. Фомин", style: "Ретроспективизм", mnemonic: "ФОМин — Тучков буян"},
+            {number: 167, title: "Проект «Нового Петербурга»", location: "Петербург, о. Голодай (о. Декабристов)", years: "1912", architect: "И.А. Фомин", style: "Ретроспективизм", mnemonic: "ФОМин фантазирует"}
+        ];
+
+        // Глобальные переменные
+        let currentSlide = 1;
+        const totalSlides = architectureData.length;
+        let filteredData = [...architectureData];
+        let imageHeight = 250; // Начальная высота изображений (можно менять от 150 до 400)
+        
+        // Функция для форматирования номера файла
+        function formatFileName(number) {
+            return number.toString().padStart(3, '0') + '.jpg';
+        }
+        
+        // ========== РЕЖИМ СЛАЙДОВ ==========
+        
+        // Обновление слайда
+        function updateSlide() {
+            const data = architectureData.find(item => item.number === currentSlide) || {
+                title: `Объект ${currentSlide}`,
+                location: "Информация отсутствует",
+                years: "Не указаны",
+                architect: "Не указан",
+                style: "Не определен",
+                mnemonic: "Мнемоника не задана"
+            };
+            
+            // Обновляем текст
+            document.getElementById('currentSlide').textContent = currentSlide;
+            document.getElementById('objectTitle').textContent = data.title;
+            document.getElementById('objectArchitect').textContent = data.architect;
+            document.getElementById('objectYears').textContent = data.years;
+            document.getElementById('objectLocation').textContent = data.location;
+            document.getElementById('objectStyle').textContent = data.style;
+            document.getElementById('objectMnemonic').textContent = data.mnemonic;
+            
+            // Форматируем и отображаем имя файла
+            const fileName = formatFileName(currentSlide);
+            document.getElementById('fileName').textContent = fileName;
+            document.getElementById('filePath').textContent = fileName;
+            
+            // Загружаем изображение
+            const img = document.getElementById('objectImage');
+            const missingDiv = document.getElementById('missingImage');
+            
+            img.src = fileName;
+            img.classList.remove('loading');
+            img.onload = function() {
+                img.style.display = 'block';
+                missingDiv.style.display = 'none';
+            };
+            img.onerror = function() {
+                img.style.display = 'none';
+                missingDiv.style.display = 'block';
+            };
+            
+            // Обновляем прогресс-бар
+            const progress = (currentSlide / totalSlides) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+            document.getElementById('progressText').textContent = 
+                `${currentSlide} из ${totalSlides} (${progress.toFixed(1)}%)`;
+        }
+        
+        // Навигация слайдов
+        document.getElementById('nextBtn').addEventListener('click', function() {
+            if (currentSlide < totalSlides) {
+                currentSlide++;
+                updateSlide();
+            }
+        });
+        
+        document.getElementById('prevBtn').addEventListener('click', function() {
+            if (currentSlide > 1) {
+                currentSlide--;
+                updateSlide();
+            }
+        });
+        
+        document.getElementById('jumpBtn').addEventListener('click', function() {
+            const input = prompt(`Введите номер объекта (1-${totalSlides}):`, currentSlide);
+            const num = parseInt(input);
+            if (num >= 1 && num <= totalSlides) {
+                currentSlide = num;
+                updateSlide();
+            } else if (input !== null) {
+                alert(`Пожалуйста, введите число от 1 до ${totalSlides}`);
+            }
+        });
+        
+        // Навигация клавиатурой
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                if (currentSlide < totalSlides) {
+                    currentSlide++;
+                    updateSlide();
+                }
+            } else if (e.key === 'ArrowLeft') {
+                if (currentSlide > 1) {
+                    currentSlide--;
+                    updateSlide();
+                }
+            }
+        });
+        
+        // ========== РЕЖИМ ТАБЛИЦЫ ==========
+        
+        // Функция для получения класса стиля
+        function getStyleClass(style) {
+            const styleMap = {
+                'Ампир': 'amphir',
+                'Русско-византийский': 'russian-byzantine',
+                'Эклектика': 'eclectic',
+                'Модерн': 'modern',
+                'Неорусский': 'neo-russian',
+                'Ретроспективизм': 'retrospective',
+                'Инженерный': 'eclectic',
+                'Модерн/Восточный': 'modern'
+            };
+            return styleMap[style] || 'eclectic';
+        }
+        
+        // Функция для извлечения основного города из местоположения
+        function extractCity(location) {
+            if (location.includes('Петербург') || location.includes('Царское Село') || location.includes('Петергоф') || location.includes('Кронштадт')) {
+                return 'Петербург';
+            } else if (location.includes('Москва')) {
+                return 'Москва';
+            } else if (location.includes('Нижний Новгород')) {
+                return 'Нижний Новгород';
+            } else {
+                return 'Другие города';
+            }
+        }
+        
+        // Обновление размера изображений
+        function updateImageSize() {
+            const sizeSlider = document.getElementById('imageSizeSlider');
+            const sizeValue = document.getElementById('imageSizeValue');
+            const sizeDisplay = document.getElementById('imageSizeDisplay');
+            
+            imageHeight = parseInt(sizeSlider.value);
+            sizeValue.textContent = `${imageHeight}px`;
+            sizeDisplay.textContent = `${imageHeight}px`;
+            
+            // Обновляем все изображения в таблице
+            const images = document.querySelectorAll('.image-preview');
+            images.forEach(img => {
+                img.style.height = `${imageHeight}px`;
+                img.style.maxWidth = '100%';
+                img.style.width = 'auto';
+            });
+            
+            // Сохраняем настройку в localStorage
+            localStorage.setItem('architectureImageHeight', imageHeight);
+        }
+        
+        // Инициализация фильтров
+        function initFilters() {
+            const architects = new Set();
+            const styles = new Set();
+            const cities = new Set();
+            
+            architectureData.forEach(item => {
+                architects.add(item.architect.split(';')[0].split(',')[0].trim());
+                styles.add(item.style);
+                cities.add(extractCity(item.location));
+            });
+            
+            // Заполняем фильтр архитекторов
+            const architectSelect = document.getElementById('filterArchitect');
+            Array.from(architects).sort().forEach(architect => {
+                const option = document.createElement('option');
+                option.value = architect;
+                option.textContent = architect;
+                architectSelect.appendChild(option);
+            });
+            
+            // Заполняем фильтр стилей
+            const styleSelect = document.getElementById('filterStyle');
+            Array.from(styles).sort().forEach(style => {
+                const option = document.createElement('option');
+                option.value = style;
+                option.textContent = style;
+                styleSelect.appendChild(option);
+            });
+            
+            // Заполняем фильтр городов
+            const citySelect = document.getElementById('filterCity');
+            Array.from(cities).sort().forEach(city => {
+                const option = document.createElement('option');
+                option.value = city;
+                option.textContent = city;
+                citySelect.appendChild(option);
+            });
+            
+            // Настраиваем слайдер размера изображений
+            const sizeSlider = document.getElementById('imageSizeSlider');
+            const savedHeight = localStorage.getItem('architectureImageHeight');
+            if (savedHeight) {
+                imageHeight = parseInt(savedHeight);
+                sizeSlider.value = imageHeight;
+            }
+            
+            sizeSlider.addEventListener('input', updateImageSize);
+            updateImageSize();
+            
+            // Обновляем статистику
+            updateStats();
+        }
+        
+        // Обновление статистики
+        function updateStats() {
+            document.getElementById('totalCount').textContent = architectureData.length;
+            document.getElementById('filteredCount').textContent = filteredData.length;
+            
+            const architectCount = new Set(architectureData.map(item => 
+                item.architect.split(';')[0].split(',')[0].trim()
+            )).size;
+            document.getElementById('architectCount').textContent = architectCount;
+            
+            const styleCount = new Set(architectureData.map(item => item.style)).size;
+            document.getElementById('styleCount').textContent = styleCount;
+        }
+        
+        // Рендеринг таблицы
+        function renderTable() {
+            const tableBody = document.getElementById('tableBody');
+            tableBody.innerHTML = '';
+            
+            filteredData.forEach(item => {
+                const row = document.createElement('tr');
+                const city = extractCity(item.location);
+                const styleClass = getStyleClass(item.style);
+                const fileName = formatFileName(item.number);
+                
+                row.innerHTML = `
+                    <td><strong>${item.number}</strong></td>
+                    <td><strong>${item.title}</strong></td>
+                    <td class="image-cell">
+                        <div class="image-wrapper">
+                            <img src="${fileName}" class="image-preview" 
+                                 alt="${item.title}" 
+                                 onclick="openModal('${fileName}', '${item.title}', '${item.architect}', ${item.number})"
+                                 onerror="this.style.display='none'"
+                                 style="height: ${imageHeight}px; max-width: 100%; width: auto;">
+                            <div class="image-number">${fileName}</div>
+                        </div>
+                    </td>
+                    <td>${item.architect}</td>
+                    <td><span class="style-badge ${styleClass}">${item.style}</span></td>
+                    <td>${city}</td>
+                    <td>${item.years}</td>
+                    <td><em>${item.mnemonic}</em></td>
+                `;
+                tableBody.appendChild(row);
+            });
+            
+            updateStats();
+        }
+        
+        // Фильтрация данных
+        function filterData() {
+            const selectedArchitect = document.getElementById('filterArchitect').value;
+            const selectedStyle = document.getElementById('filterStyle').value;
+            const selectedCity = document.getElementById('filterCity').value;
+            const searchText = document.getElementById('searchInput').value.toLowerCase();
+            
+            filteredData = architectureData.filter(item => {
+                const city = extractCity(item.location);
+                const mainArchitect = item.architect.split(';')[0].split(',')[0].trim().toLowerCase();
+                const searchArchitect = selectedArchitect === 'all' || 
+                    mainArchitect.includes(selectedArchitect.toLowerCase());
+                
+                const searchStyle = selectedStyle === 'all' || item.style === selectedStyle;
+                const searchCity = selectedCity === 'all' || city === selectedCity;
+                
+                const searchMatch = !searchText || 
+                    item.title.toLowerCase().includes(searchText) ||
+                    item.architect.toLowerCase().includes(searchText) ||
+                    item.mnemonic.toLowerCase().includes(searchText) ||
+                    item.style.toLowerCase().includes(searchText);
+                
+                return searchArchitect && searchStyle && searchCity && searchMatch;
+            });
+            
+            renderTable();
+        }
+        
+        // ========== МОДАЛЬНОЕ ОКНО ==========
+        
+        window.openModal = function(imageSrc, title, architect, number) {
+            const modal = document.getElementById('imageModal');
+            const modalImage = document.getElementById('modalImage');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalArchitect = document.getElementById('modalArchitect');
+            const modalNumber = document.getElementById('modalNumber');
+            
+            modalImage.src = imageSrc;
+            modalTitle.textContent = title;
+            modalArchitect.textContent = architect;
+            modalNumber.textContent = `№${number} - ${formatFileName(number)}`;
+            modal.style.display = 'flex';
+        };
+        
+        document.getElementById('modalClose').addEventListener('click', function() {
+            document.getElementById('imageModal').style.display = 'none';
+        });
+        
+        document.getElementById('imageModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                this.style.display = 'none';
+            }
+        });
+        
+        // ========== ПЕРЕКЛЮЧЕНИЕ РЕЖИМОВ ==========
+        
+        document.querySelectorAll('.mode-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Убираем активный класс у всех кнопок
+                document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+                // Добавляем активный класс текущей кнопке
+                this.classList.add('active');
+                
+                // Скрываем все режимы
+                document.querySelectorAll('.slides-mode, .table-mode').forEach(mode => {
+                    mode.classList.remove('active');
+                });
+                
+                // Показываем выбранный режим
+                const mode = this.getAttribute('data-mode');
+                document.querySelector(`.${mode}-mode`).classList.add('active');
+                
+                // Если переключились в режим таблицы, обновляем её
+                if (mode === 'table') {
+                    filterData();
+                }
+            });
+        });
+        
+        // ========== ИНИЦИАЛИЗАЦИЯ ==========
+        
+        // Инициализация слайдов
+        updateSlide();
+        
+        // Инициализация фильтров и таблицы
+        initFilters();
+        renderTable();
+        
+        // Навешиваем обработчики на фильтры
+        document.getElementById('filterArchitect').addEventListener('change', filterData);
+        document.getElementById('filterStyle').addEventListener('change', filterData);
+        document.getElementById('filterCity').addEventListener('change', filterData);
+        document.getElementById('searchInput').addEventListener('input', filterData);
+        
+        // Глобальная функция для открытия слайда из таблицы
+        window.openSlide = function(slideNumber) {
+            // Переключаемся в режим слайдов
+            document.querySelector('[data-mode="slides"]').click();
+            // Переходим к нужному слайду
+            currentSlide = slideNumber;
+            updateSlide();
+        };
+    </script>
+</body>
+</html>
